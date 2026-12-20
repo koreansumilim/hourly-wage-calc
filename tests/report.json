@@ -1,0 +1,464 @@
+{
+  "generated_at": "2026-12-21T04:37:09.748778+09:00",
+  "today": "2026-12-21",
+  "deploy_url": "https://koreansumilim.github.io/hourly-wage-calc/",
+  "passed": 73,
+  "failed": 0,
+  "total": 73,
+  "metrics": {
+    "desktop_landing": {
+      "docScrollWidth": 1280,
+      "innerWidth": 1280,
+      "offenders": []
+    },
+    "mobile_landing": {
+      "docScrollWidth": 390,
+      "innerWidth": 390,
+      "offenders": []
+    },
+    "console_errors": [],
+    "page_errors": [],
+    "external_requests": [],
+    "failed_requests": []
+  },
+  "results": [
+    {
+      "id": "static.root",
+      "name": "index.html HTTP 200 text/html",
+      "ok": true,
+      "detail": "200 text/html 38009b"
+    },
+    {
+      "id": "static.styles.css",
+      "name": "styles.css HTTP 200 (css)",
+      "ok": true,
+      "detail": "200 text/css 23756b"
+    },
+    {
+      "id": "static.app.js",
+      "name": "app.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 26694b"
+    },
+    {
+      "id": "static.config.js",
+      "name": "config.js HTTP 200 (javascript)",
+      "ok": true,
+      "detail": "200 text/javascript 3435b"
+    },
+    {
+      "id": "static.robots.txt",
+      "name": "robots.txt HTTP 200 (text/plain)",
+      "ok": true,
+      "detail": "200 text/plain 94b"
+    },
+    {
+      "id": "static.sitemap.xml",
+      "name": "sitemap.xml HTTP 200 (xml)",
+      "ok": true,
+      "detail": "200 text/xml 292b"
+    },
+    {
+      "id": "static.nojekyll",
+      "name": ".nojekyll empty file",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.robots",
+      "name": "robots.txt Allow + Sitemap",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.sitemap",
+      "name": "sitemap.xml loc = deploy URL · lastmod 2026-12-21",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.title",
+      "name": "title: 2027 최저시급·주휴수당·4대보험 실수령액 계산기 + 10,700원",
+      "ok": true,
+      "detail": "2027 최저시급·주휴수당·4대보험 실수령액 계산기 | 시급 10,700원"
+    },
+    {
+      "id": "seo.description",
+      "name": "description: 2027 최저임금 10,700원·주휴수당·4대보험 요율 포함",
+      "ok": true,
+      "detail": "175자"
+    },
+    {
+      "id": "seo.canonical",
+      "name": "canonical = deploy URL",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.og",
+      "name": "OG title/description/url/image/type/locale ko_KR",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.twitter",
+      "name": "twitter summary_large_image card",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.verify_meta",
+      "name": "google-site-verification meta tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.lang",
+      "name": "html lang=ko + robots index,follow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.jsonld.faq",
+      "name": "JSON-LD FAQPage 10문항",
+      "ok": true,
+      "detail": "10"
+    },
+    {
+      "id": "seo.jsonld.app",
+      "name": "JSON-LD WebApplication + 무료 offer",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "seo.faq_match",
+      "name": "화면 FAQ 10문항 ↔ JSON-LD 질문 완전 일치",
+      "ok": true,
+      "detail": "10 vs 10"
+    },
+    {
+      "id": "policy.constants",
+      "name": "POLICY: 기준일 2026-12-21 · 최저시급 2027 10,700 / 2026 10,320 · 월 2,236,300",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "policy.insurance",
+      "name": "4대보험 요율: 국민연금 5% · 건강 3.595% · 장기요양 13.90% · 고용 0.9%/정부안 1.0% · 식대 20만원 · 연금 상한 659만/하한 41만",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "policy.holiday",
+      "name": "주휴: 주 15시간 이상 · (주 소정 ÷ 40) × 8시간 최대",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "engine.wage_cases",
+      "name": "calcWage 독립 Python 대조 15케이스",
+      "ok": true,
+      "detail": "15/15"
+    },
+    {
+      "id": "engine.check_cases",
+      "name": "calcMonthlyCheck 독립 Python 대조 9케이스",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "id": "dom.default_total",
+      "name": "기본(10,700·8h·5일) → 4대보험 공제 후 실수령 2,012,820원",
+      "ok": true,
+      "detail": "2,012,820원"
+    },
+    {
+      "id": "dom.default_badge",
+      "name": "배지: 2027 최저임금 기준 (is-good)",
+      "ok": true,
+      "detail": "2027 최저임금 기준"
+    },
+    {
+      "id": "dom.default_lines",
+      "name": "명세서: 기본급 1,861,800 · 주휴수당 374,500 · 세전 2,236,300 · 국민연금 111,800 · 건강 80,390 · 장기요양 11,170 · 고용 20,120 · 합계 223,480 · 실수령 2,012,820",
+      "ok": true,
+      "detail": "기본급 (월 소정근로 174시간) | 1,861,800원 | 주휴수당 (월 35시간) | 374,500원 | 세전 월급 합계 | 2,236,300원 | 국민연금 (5.0%) | −111,800원 | 건강보험 (3.595%) | −80,390원 | 장기요양 (건보료 × 13.90%) | −11,170원 | 고용보험 (90%) | −20,120원 | 4대보험 합계 | −223,480원 | 4대보험 공제 후 실수령액 | 2,012,820원"
+    },
+    {
+      "id": "dom.default_stats",
+      "name": "요약: 일급 85,600 · 주휴수당 85,600(8시간) · 주급 513,600 · 실질 시급 12,840 · 연봉 26,835,600",
+      "ok": true,
+      "detail": "주휴시간 8시간 × 시급 / 연봉(세전) 26,835,600원"
+    },
+    {
+      "id": "dom.default_hint",
+      "name": "주 소정근로 40시간 · 주휴수당 대상 안내",
+      "ok": true,
+      "detail": "주 소정근로시간 40시간 · 주휴수당 대상"
+    },
+    {
+      "id": "dom.default_sub",
+      "name": "부제: 세전 2,236,300 − 4대보험 223,480 · 월 유급 209시간",
+      "ok": true,
+      "detail": "세전 월급 2,236,300원 − 4대보험 223,480원 · 월 유급 209시간"
+    },
+    {
+      "id": "dom.table_rows",
+      "name": "주 14~40시간 월급표 9행 (14,15,16,18,20,25,30,35,40)",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "id": "dom.table_40",
+      "name": "40시간 행: 주휴 85,600 · 209시간 · 세전 2,236,300 · 4대보험 −223,480 · 실수령 2,012,820",
+      "ok": true,
+      "detail": "주 40시간\t85,600원\t209시간\t2,236,300원\t−223,480원\t2,012,820원"
+    },
+    {
+      "id": "dom.table_20",
+      "name": "20시간 행: 주휴 42,800 · 104.29시간 · 세전 1,115,857 · 4대보험 −111,470 · 실수령 1,004,387",
+      "ok": true,
+      "detail": "주 20시간\t42,800원\t104.29시간\t1,115,857원\t−111,470원\t1,004,387원"
+    },
+    {
+      "id": "dom.table_14",
+      "name": "14시간 행: 주휴 – · 4대보험 제외 · 세전 650,917원",
+      "ok": true,
+      "detail": "주 14시간\t–\t60.83시간\t650,917원\t제외\t650,917원"
+    },
+    {
+      "id": "dom.part_time_20h",
+      "name": "하루 4시간 × 5일 → 주 20시간 · 실수령 1,004,387원 · 주휴 42,800원 · 실질 시급 12,840원",
+      "ok": true,
+      "detail": "1,004,387원 / 주 소정근로시간 20시간 · 주휴수당 대상"
+    },
+    {
+      "id": "dom.below_15h",
+      "name": "주 14시간 → 주휴수당 미발생(0원) 안내 + 주 15시간 미만 문구",
+      "ok": true,
+      "detail": "주 15시간 미만 · 미발생"
+    },
+    {
+      "id": "dom.no_insurance",
+      "name": "4대보험 공제 해제 → 공제 0 · 실수령 = 세전 650,917원",
+      "ok": true,
+      "detail": "650,917원"
+    },
+    {
+      "id": "dom.reset",
+      "name": "초기화 → 10,700원 · 8시간 · 5일 · 2,012,820원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.below_min",
+      "name": "시급 9,000원 → 최저임금 미달 −1,700원 (is-bad)",
+      "ok": true,
+      "detail": "최저임금 미달 −1,700원"
+    },
+    {
+      "id": "dom.chip_wage",
+      "name": "12,000원 칩 → 최저임금 +1,300원 (is-plus) · 세전 2,508,000원",
+      "ok": true,
+      "detail": "최저임금 +1,300원 / 2,508,000원"
+    },
+    {
+      "id": "dom.meal_1pct",
+      "name": "식대 20만원(비과세) + 고용보험 1.0% → 4대보험 232,980원 · 실수령 2,275,020원",
+      "ok": true,
+      "detail": "2,275,020원 / −232,980원"
+    },
+    {
+      "id": "dom.meal_no_insurance",
+      "name": "식대 20만원 + 4대보험 해제 → 실수령 = 세전 2,508,000원",
+      "ok": true,
+      "detail": "2,508,000원"
+    },
+    {
+      "id": "dom.check_default",
+      "name": "월급 점검 기본(2,236,300·주 40시간) → 10,700원 · 통과(is-pass)",
+      "ok": true,
+      "detail": "10,700원"
+    },
+    {
+      "id": "dom.check_fail",
+      "name": "월급 2,100,000·주 40시간 → 10,048원(반올림) · 미달(is-fail) · 최소 2,236,300원 안내",
+      "ok": true,
+      "detail": "2027 최저시급 10,700원보다 652원 낮아요. 최저임금을 받으려면 월급이 최소 2,236,300원 이상이어야 해요."
+    },
+    {
+      "id": "dom.check_20h_pass",
+      "name": "같은 월급·주 20시간 → 시급 20,137원 · 통과",
+      "ok": true,
+      "detail": "20,137원"
+    },
+    {
+      "id": "dom.check_reset",
+      "name": "초기화 → 월급 점검 2,236,300·40시간 복귀",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "dom.copy_result",
+      "name": "결과 복사 → 시급·주휴·세전·4대보험·실수령·실질 시급 포함",
+      "ok": true,
+      "detail": "2027 최저시급·4대보험 계산 — 시급계산소 | 시급 10,700원 · 하루 8시간 × 주 5일 = 주 40시간 | 일급 85,600원 · 주휴수당(주) 85,600원 · 주급 513,600원 | 세전 월급 2,236,300원 · 4대보험 223,480원 | 4대"
+    },
+    {
+      "id": "dom.copy_link",
+      "name": "링크 복사 → w=10700·dh=6·wd=5·emp=0.009·ins=1 쿼리 URL",
+      "ok": true,
+      "detail": "0.0.1:40847/?w=10700&dh=6&wd=5&meal=0&emp=0.009&ins=1&cm=2236300&cwh=40?w=10700&dh=6&wd=5&meal=0&emp=0.009&ins=1&cm=2236300&cwh=40"
+    },
+    {
+      "id": "dom.query_restore",
+      "name": "공유 링크 복원(12,000·6h·4일·식대 10만) → 실수령 = 독립 모델",
+      "ok": true,
+      "detail": "1361665 vs 1361665"
+    },
+    {
+      "id": "slots.paidkit_default",
+      "name": "기본: AI 부수익 진단기 배너 활성 · CTA = ai-income-finder · rel noopener",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.coupang_default_off",
+      "name": "기본: coupangMidBanner·coupangBanner 모두 off(숨김)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.desktop.landing",
+      "name": "desktop 초기 화면 가로 스크롤 0 (1280px)",
+      "ok": true,
+      "detail": "scrollWidth=1280 / inner=1280 / 넘침=0"
+    },
+    {
+      "id": "layout.desktop.faq_open",
+      "name": "desktop FAQ 모두 펼침 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.landing",
+      "name": "mobile 초기 화면 가로 스크롤 0 (390px)",
+      "ok": true,
+      "detail": "scrollWidth=390 / inner=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.faq_open",
+      "name": "mobile FAQ 모두 펼침 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.default",
+      "name": "모바일 기본 실수령 2,012,820원",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "layout.mobile.result_overflow",
+      "name": "모바일 명세서·요약 후 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "layout.mobile.tap_target",
+      "name": "모바일 계산 버튼 높이 44px 이상",
+      "ok": true,
+      "detail": "44px"
+    },
+    {
+      "id": "slots.mock_mid_visible_first_load",
+      "name": "중간 쿠팡 팁 카드: 첫 로드부터 상시 노출 · 활성 상태",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_link",
+      "name": "중간 카드 전체가 단축 URL 링크 · target _blank · rel noopener sponsored",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_copy",
+      "name": "중간 카드: kicker·title·desc·CTA·쿠팡 파트너스 표기",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_mid_disclosure",
+      "name": "대가성 문구 공식 원문 그대로 + 11px 회색 캡션",
+      "ok": true,
+      "detail": "11px rgb(138, 163, 155)"
+    },
+    {
+      "id": "slots.mock_mid_position",
+      "name": "중간 카드가 입력 폼 카드 바로 아래(첫 화면 동선) · 결과 카드와 겹치지 않음",
+      "ok": true,
+      "detail": "form bottom=1220 mid y=1236 mid x=100 res x=662"
+    },
+    {
+      "id": "slots.mock_bottom_link",
+      "name": "하단 쿠팡 배너: 활성 · 단축 URL · rel noopener sponsored · 공식 대가성 문구",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_stack",
+      "name": "결과 하단: AI 진단기 배너(위) → 쿠팡 배너(아래) 위아래 스택 · 겹침 없음",
+      "ok": true,
+      "detail": "kit y=4791 h=151 / coupang y=4956"
+    },
+    {
+      "id": "slots.mock_order",
+      "name": "순서: 중간 카드 → 결과·진단기 배너 → 하단 쿠팡 배너",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "slots.mock_overflow",
+      "name": "배너 3종 활성 상태 데스크톱 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=1280 / 넘침=0"
+    },
+    {
+      "id": "slots.mock_mobile",
+      "name": "모바일: 중간 카드 첫 로드부터 노출 · 가로 스크롤 0",
+      "ok": true,
+      "detail": "scrollWidth=390 / 넘침=0"
+    },
+    {
+      "id": "runtime.console",
+      "name": "콘솔 에러 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.pageerror",
+      "name": "페이지 예외 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.external",
+      "name": "외부 네트워크 요청 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "runtime.failed",
+      "name": "리소스 로드 실패 0",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "preview.og",
+      "name": "OG 이미지 previews/og.png 생성 (1200×630)",
+      "ok": true,
+      "detail": "138312b"
+    }
+  ]
+}

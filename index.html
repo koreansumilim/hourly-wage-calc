@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F1FBF7">
+  <title>2027 최저시급·주휴수당·4대보험 실수령액 계산기 | 시급 10,700원</title>
+  <meta name="description" content="2027년 최저임금 10,700원(월 2,236,300원·209시간) 기준으로 시급·일급·주급·월급과 주휴수당(주 15시간 이상), 4대보험(국민연금 5%·건강보험 3.595%·장기요양 13.90%·고용보험 0.9%) 공제 후 실수령액을 계산합니다. 주 14~40시간 월급표와 최저임금 위반 여부 확인까지 무료로.">
+  <meta name="keywords" content="2027 최저시급, 최저임금 계산기, 주휴수당 계산기, 알바 월급 계산기, 알바 시급 계산기, 4대보험 실수령액, 실수령액 계산기, 주휴수당 조건, 최저임금 10700, 2027 4대보험 요율, 주휴수당 계산법, 월급 시급 환산">
+  <meta name="author" content="시급계산소">
+  <meta name="robots" content="index, follow">
+  <meta name="google-site-verification" content="mgAqCzNkf-Hafx-MFRhesnmiX5JUXHTx2pTtI01GIb0" />
+  <link rel="canonical" href="https://koreansumilim.github.io/hourly-wage-calc/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="2027 최저시급·주휴수당·4대보험 실수령액 계산기">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="2027 최저시급·주휴수당·4대보험 실수령액 계산기 | 시급 10,700원">
+  <meta property="og:description" content="시급 10,700원 기준 일급·주급·월급, 주휴수당, 4대보험 공제 후 실수령액을 한 번에 계산하세요.">
+  <meta property="og:url" content="https://koreansumilim.github.io/hourly-wage-calc/">
+  <meta property="og:image" content="https://koreansumilim.github.io/hourly-wage-calc/previews/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 최저시급·주휴수당·4대보험 실수령액 계산기">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2027 최저시급·주휴수당·4대보험 실수령액 계산기">
+  <meta name="twitter:description" content="2027 최저시급 10,700원 기준 주휴수당과 4대보험 공제 후 실수령액을 계산해 보세요.">
+  <meta name="twitter:image" content="https://koreansumilim.github.io/hourly-wage-calc/previews/og.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232A9E80'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23FFFFFF' stroke-width='5'/%3E%3Cpath d='M32 21v12l8 5' fill='none' stroke='%23F8E08E' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2027년 최저시급은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 1월 1일부터 12월 31일까지 적용되는 최저임금 시간급은 10,700원입니다(고용노동부 고시 제2026-60호, 2026.8.5.). 2026년 10,320원보다 380원(3.7%) 올랐고, 주 40시간·주휴 포함 월 209시간 기준 월 환산액은 2,236,300원, 일급(8시간)은 85,600원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주휴수당은 언제 얼마나 받나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "1주 소정근로시간이 15시간 이상이고 소정근로일을 개근한 근로자가 다음 주 근무가 예정된 경우 받습니다. 주휴시간은 (주 소정근로시간 ÷ 40) × 8시간(최대 8시간)이고, 주휴수당은 주휴시간 × 시급입니다. 2027년 시급 10,700원 기준 주 15시간이면 3시간 32,100원, 주 20시간이면 4시간 42,800원, 주 40시간이면 8시간 85,600원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027년 4대보험 근로자 부담률은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민연금은 전체 10% 중 근로자 5.0%(확정), 건강보험은 7.19% 동결로 근로자 3.595%(확정), 장기요양은 건강보험료의 13.90%(소득 대비 0.9994%, 의결·시행령 공포 전), 고용보험(실업급여)은 현행 1.8% 중 근로자 0.9%입니다. 고용보험 1.0% 인상안은 정부안으로 아직 공포 전이라 이 계산기에서 선택할 수 있습니다. 산재보험은 사업주가 전액 부담합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "2027 최저임금 월급 2,236,300원의 4대보험 공제 후 실수령액은 얼마인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민연금 111,800원, 건강보험 80,390원, 장기요양 11,170원, 고용보험 20,120원으로 4대보험 합계 223,480원이 빠져 4대보험 공제 후 실수령액은 2,012,820원입니다. 여기에 소득세·지방소득세가 별도로 빠지며, 부양가족 본인 1명·비과세 식대 없음 기준으로 약 2만 9,600원이면 최종 실수령액은 약 198만원 수준입니다. 비과세 식대 20만원이 월급에 포함되면 4대보험이 줄어 실수령액이 조금 늘어납니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주 15시간 미만이면 4대보험과 주휴수당은 어떻게 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "주 소정근로시간이 15시간 미만이면 주휴수당은 발생하지 않고 고용보험·산재보험은 원칙적으로 적용되지 않습니다. 국민연금과 건강보험은 월 근로일수·근로시간 등에 따라 가입 여부가 달라질 수 있습니다. 이 계산기에서는 '4대보험 공제 적용'을 직접 켜고 끌 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "비과세 식대는 얼마까지 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "식사를 제공받지 않는 근로자가 받는 월 20만원 이하의 식대는 비과세입니다(소득세법 제12조 제3호). 비과세 식대는 소득세와 4대보험료 계산 기준에서 모두 빠집니다. 이 계산기에서 월 급여에 포함된 비과세 식대를 입력하면 4대보험료가 줄어드는 효과를 확인할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "주 40시간 미만 근무자의 월급은 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "월 유급시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12로 계산합니다. 예를 들어 주 20시간 근무는 주휴 4시간을 합친 24시간 × 4.3452주 = 104.29시간 × 10,700원 = 약 1,115,857원입니다. 주 40시간은 법정 월 환산시간 209시간을 적용해 2,236,300원입니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "4대보험료는 어떻게 계산하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "국민연금은 기준소득월액(2026.7~2027.6 하한 410,000원·상한 6,590,000원, 천원 미만 절사) × 5.0%, 건강보험은 과세 월급 × 3.595%, 장기요양은 건강보험료 × 13.90%, 고용보험은 과세 월급 × 0.9%로 계산하고 각 보험료는 10원 미만을 절사합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "내가 최저임금을 받고 있는지 어떻게 확인하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2027년 시급이 10,700원보다 낮으면 최저임금 위반입니다. 월급제는 월 급여를 월 유급시간(주 40시간이면 209시간)으로 나눠 시급이 10,700원 이상인지 확인합니다. 이 페이지의 '월급 → 실질 시급 점검'에 월급과 주 근무시간을 넣어 바로 확인할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "이 계산 결과만 믿어도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "본 계산기는 2027년 최저임금 고시와 공개된 4대보험 요율을 바탕으로 한 참고용 모의계산입니다. 실제 급여·보험료는 사업장 신고 보수, 비과세 항목, 가입 여부, 부양가족 수, 회사가 적용하는 간이세액표에 따라 달라질 수 있습니다. 소득세·지방소득세는 이 계산에 포함되지 않았으니 급여명세서와 4대사회보험 정보연계센터에서 확인하세요."
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "2027 최저시급·주휴수당·4대보험 실수령액 계산기",
+    "url": "https://koreansumilim.github.io/hourly-wage-calc/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko",
+    "description": "2027년 최저임금 10,700원 기준 시급·주휴수당·4대보험 공제 후 실수령액과 최저임금 이상 여부를 계산하는 무료 계산기",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#calc">계산기로 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="시급계산소 홈">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="33" height="33"><rect width="48" height="48" rx="14" fill="#2A9E80"/><circle cx="24" cy="24" r="14" fill="none" stroke="#FFFFFF" stroke-width="3.6"/><path d="M24 15.5v8.5l6 3.8" fill="none" stroke="#F8E08E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">시급계산소</span>
+      </a>
+      <nav class="site-nav" aria-label="페이지 바로가기">
+        <a href="#calc">급여 계산</a>
+        <a href="#table">주별 월급표</a>
+        <a href="#guide">2027 기준</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">고용노동부 고시 제2026-60호 · 2027.1.1. ~ 12.31. 적용</p>
+          <h1 id="hero-title">2027 최저시급 <span class="highlight">10,700원</span>,<br>내 월급은 얼마일까?</h1>
+          <p class="hero-sub">시급을 넣으면 <strong>일급 · 주휴수당 · 주급 · 월급</strong>과 <strong>4대보험 공제 후 실수령액</strong>을 차례대로 계산해 영수증처럼 보여 드려요. 주 15시간 기준과 최저임금 위반 여부까지 한 번에 확인하세요.</p>
+          <div class="hero-chips" aria-label="핵심 기능">
+            <span class="chip chip-mint">2027 최저시급 10,700원</span>
+            <span class="chip chip-lemon">주휴수당 자동 계산</span>
+            <span class="chip chip-sky">4대보험 공제 후 실수령</span>
+            <span class="chip chip-blush">월급 시급 환산 점검</span>
+          </div>
+        </div>
+        <aside class="hero-slip" aria-label="2027 최저임금 월급 미리보기">
+          <p class="hero-slip-title">2027 최저임금 월급 미리보기</p>
+          <div class="hero-slip-row"><span>시급 (2027)</span><strong>10,700원</strong></div>
+          <div class="hero-slip-row"><span>일급 (8시간)</span><strong>85,600원</strong></div>
+          <div class="hero-slip-row"><span>주휴수당 (주 40시간)</span><strong>85,600원</strong></div>
+          <div class="hero-slip-row"><span>월급 (209시간)</span><strong>2,236,300원</strong></div>
+          <div class="hero-slip-row hero-slip-strong"><span>4대보험 공제 후</span><strong>2,012,820원</strong></div>
+          <p class="hero-slip-foot">국민연금 5.0% · 건강보험 3.595% · 장기요양 13.90% · 고용보험 0.9% 기준 · 소득세 별도</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================== 계산기 ============================== -->
+    <section id="calc" class="calc-section" aria-labelledby="calc-title">
+      <div class="container calc-grid">
+        <div class="calc-input-col">
+          <div class="card calc-form-card">
+            <div class="card-head">
+              <span class="step-badge">01</span>
+              <div>
+                <h2 id="calc-title">근무 조건 입력</h2>
+                <p class="card-head-sub">시급과 근무시간을 넣으면 월급 명세서를 바로 만들어 드려요.</p>
+              </div>
+            </div>
+
+            <form id="calc-form" novalidate>
+              <div class="field">
+                <label for="hourly-wage">시급 <span class="unit">원</span></label>
+                <input type="number" id="hourly-wage" name="hourly-wage" min="0" max="100000" step="10" inputmode="numeric" value="10700" autocomplete="off">
+                <p class="field-hint" id="min-wage-hint">2027년 최저임금은 10,700원이에요.</p>
+                <div class="chips" role="group" aria-label="시급 빠른 선택">
+                  <button type="button" class="chip" data-wage="10700">최저시급 10,700</button>
+                  <button type="button" class="chip" data-wage="11000">11,000</button>
+                  <button type="button" class="chip" data-wage="12000">12,000</button>
+                  <button type="button" class="chip" data-wage="15000">15,000</button>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="day-hours">하루 근무시간 <span class="unit">시간</span></label>
+                  <input type="number" id="day-hours" name="day-hours" min="1" max="12" step="0.5" inputmode="decimal" value="8" autocomplete="off">
+                </div>
+                <div class="field">
+                  <label for="work-days">주 근무일수 <span class="unit">일</span></label>
+                  <input type="number" id="work-days" name="work-days" min="1" max="7" step="1" inputmode="numeric" value="5" autocomplete="off">
+                </div>
+              </div>
+              <p class="field-hint field-hint-block" id="weekly-hours-hint">주 소정근로시간 40시간 (주 40시간 초과분은 연장근로 수당 별도)</p>
+
+              <div class="field">
+                <label for="meal-allowance">비과세 식대 <span class="unit">원 / 월 (월급에 포함)</span></label>
+                <input type="number" id="meal-allowance" name="meal-allowance" min="0" max="200000" step="10000" inputmode="numeric" value="0" autocomplete="off">
+                <p class="field-hint">식사를 제공받지 않는 근로자의 월 20만원 이하 식대는 비과세(소득세법 §12③). 과세 월급에서 빼고 4대보험을 계산해요.</p>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="employment-rate">고용보험 근로자 요율</label>
+                  <select id="employment-rate" name="employment-rate">
+                    <option value="0.009" selected>현행 0.9% (실업급여 1.8% 기준)</option>
+                    <option value="0.010">정부안 1.0% (시행령 공포 전 가정)</option>
+                  </select>
+                </div>
+                <div class="field check-field">
+                  <label class="check-line" for="insurance-apply">
+                    <input type="checkbox" id="insurance-apply" name="insurance-apply" checked>
+                    <span><strong>4대보험 공제 적용</strong><small>주 15시간 미만이면 직접 해제해 보세요</small></span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="calc-submit">급여 계산하기</button>
+                <button type="button" class="btn btn-ghost" id="calc-reset">초기화</button>
+              </div>
+            </form>
+            <p class="form-footnote">입력한 값은 서버로 전송되지 않고 브라우저 안에서만 계산돼요.</p>
+          </div>
+
+          <!-- 쿠팡 파트너스 중간 추천 카드 (입력 폼 바로 아래 · 첫 화면 상시 노출 슬롯) -->
+          <div id="coupang-mid-slot" class="coupang-mid-slot" data-slot-state="off" hidden></div>
+        </div>
+
+        <div class="result-col" id="result">
+          <div class="result-card card" id="result-card">
+            <div class="slip-head">
+              <div>
+                <p class="result-eyebrow">2027년 기준 · 예상 월급 명세서</p>
+                <h3 class="slip-title" id="slip-title">4대보험 공제 후 실수령액</h3>
+              </div>
+              <span class="min-badge" id="min-wage-badge">2027 최저임금 기준</span>
+            </div>
+            <div class="slip-total" id="slip-total" data-won="0" aria-live="polite">0원</div>
+            <p class="slip-sub" id="slip-sub">시급과 근무시간을 입력해 주세요.</p>
+
+            <dl class="slip-lines" id="slip-lines"></dl>
+
+            <p class="slip-note" id="slip-note">소득세·지방소득세는 근로소득 간이세액표에 따라 별도로 공제돼요.</p>
+            <div class="result-actions">
+              <button type="button" class="btn btn-soft" id="copy-result">결과 복사</button>
+              <button type="button" class="btn btn-soft" id="copy-link">링크 복사</button>
+            </div>
+          </div>
+
+          <div class="stats-grid" aria-label="급여 요약">
+            <div class="stat-card stat-mint">
+              <span class="stat-kicker">일급</span>
+              <p class="stat-value" id="stat-daily" data-won="0">0원</p>
+              <p class="stat-desc">시급 × 하루 근무시간</p>
+            </div>
+            <div class="stat-card stat-lemon">
+              <span class="stat-kicker">주휴수당 (1주)</span>
+              <p class="stat-value" id="stat-holiday" data-won="0">0원</p>
+              <p class="stat-desc" id="stat-holiday-desc">주휴시간 0시간</p>
+            </div>
+            <div class="stat-card stat-sky">
+              <span class="stat-kicker">주급 (주휴 포함)</span>
+              <p class="stat-value" id="stat-weekly" data-won="0">0원</p>
+              <p class="stat-desc" id="stat-weekly-desc">주 소정근로 0시간</p>
+            </div>
+            <div class="stat-card stat-blush">
+              <span class="stat-kicker">실질 시급 (주휴 포함)</span>
+              <p class="stat-value" id="stat-effective" data-won="0">0원</p>
+              <p class="stat-desc" id="stat-annual-desc">연봉(세전) 0원</p>
+            </div>
+          </div>
+
+          <div class="card check-card" id="check-card">
+            <div class="card-head card-head-sm">
+              <span class="step-badge step-badge-sky">02</span>
+              <div>
+                <h3>월급 → 실질 시급 점검</h3>
+                <p class="card-head-sub">월급을 받고 있다면 2027 최저임금(10,700원) 이상인지 확인해 보세요.</p>
+              </div>
+            </div>
+            <div class="check-row">
+              <div class="field">
+                <label for="check-monthly">월급 (세전) <span class="unit">원</span></label>
+                <input type="number" id="check-monthly" min="0" step="10000" inputmode="numeric" value="2236300" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="check-weekly-hours">주 소정근로시간 <span class="unit">시간</span></label>
+                <input type="number" id="check-weekly-hours" min="1" max="68" step="1" inputmode="numeric" value="40" autocomplete="off">
+              </div>
+            </div>
+            <div class="check-result" id="check-result" aria-live="polite">
+              <p class="check-result-label">월급을 시급으로 환산하면</p>
+              <p class="check-result-value" id="check-value" data-won="0">0원</p>
+              <p class="check-result-note" id="check-note"></p>
+            </div>
+          </div>
+
+          <aside class="tip-card card" aria-label="급여 확인 포인트">
+            <h3>알바·직장인 급여 확인 포인트</h3>
+            <ul>
+              <li><strong>주휴수당은 권리예요.</strong> 주 15시간 이상·개근·다음 주 근무 예정이면 사장님이 주지 않아도 받아야 하는 돈이에요.</li>
+              <li><strong>4대보험은 과세 급여 기준.</strong> 비과세 식대 20만원이 있으면 그만큼 4대보험료가 줄어요.</li>
+              <li><strong>소득세는 별도.</strong> 4대보험 공제 후 금액에서 소득세·지방소득세가 한 번 더 빠져요.</li>
+              <li><strong>고용보험 1.0%는 아직 정부안.</strong> 시행령 공포 전이라 계산기에서 현행 0.9%와 비교해 볼 수 있어요.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 주별 월급표 ============================== -->
+    <section id="table" class="table-section" aria-labelledby="table-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">한눈에 비교</p>
+          <h2 id="table-title">2027 최저시급 주 14~40시간 월급·실수령액 표</h2>
+          <p class="section-desc">시급 10,700원 · 부양가족 없음 · 비과세 식대 없음 · 고용보험 0.9% 기준 (소득세 별도)</p>
+        </div>
+        <div class="card table-card">
+          <div class="table-wrap">
+            <table class="wage-table" id="wage-table">
+              <thead>
+                <tr>
+                  <th scope="col">주 근무시간</th>
+                  <th scope="col" class="num">주휴수당(주)</th>
+                  <th scope="col" class="num">월 유급시간</th>
+                  <th scope="col" class="num">세전 월급</th>
+                  <th scope="col" class="num">4대보험</th>
+                  <th scope="col" class="num">4대보험 후 실수령</th>
+                </tr>
+              </thead>
+              <tbody id="wage-table-body">
+                <!-- app.js가 렌더 -->
+              </tbody>
+            </table>
+          </div>
+          <p class="table-foot">주 15시간 미만은 주휴수당이 없고 고용보험 대상에서 원칙적으로 제외돼요. 월 유급시간은 (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12, 주 40시간은 209시간 기준이에요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 2027 기준 가이드 ============================== -->
+    <section id="guide" class="guide-section" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">2027년 확정 · 의결 · 정부안 구분</p>
+          <h2 id="guide-title">2027 최저임금·4대보험, 이것만은 알고 계산하세요</h2>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card card">
+            <h3>① 최저임금 10,700원 (확정)</h3>
+            <p>2027년 적용 최저임금은 시간급 <strong>10,700원</strong>이에요(고용노동부 고시 제2026-60호, 2026.8.5.). 2026년 10,320원보다 380원(3.7%) 올랐고, 월 환산액은 <strong>2,236,300원</strong>(주 40시간·주휴 포함 209시간)이에요.</p>
+            <div class="table-wrap mini-table-wrap">
+              <table class="mini-table">
+                <thead><tr><th scope="col">구분</th><th scope="col" class="num">2026년</th><th scope="col" class="num">2027년</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">시급</th><td class="num">10,320원</td><td class="num">10,700원</td></tr>
+                  <tr><th scope="row">일급(8시간)</th><td class="num">82,560원</td><td class="num">85,600원</td></tr>
+                  <tr><th scope="row">월급(209시간)</th><td class="num">2,156,880원</td><td class="num">2,236,300원</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+          <article class="guide-card card">
+            <h3>② 주휴수당은 이렇게 계산해요</h3>
+            <p>주 소정근로시간이 <strong>15시간 이상</strong>이고 소정근로일을 개근했으며 다음 주 근무가 예정돼 있으면 주휴수당이 발생해요. 주휴시간은 (주 소정근로시간 ÷ 40) × 8시간(최대 8시간), 주휴수당은 주휴시간 × 시급이에요.</p>
+            <ul class="example-list">
+              <li>주 15시간 → 주휴 3시간 → <strong>32,100원</strong></li>
+              <li>주 20시간 → 주휴 4시간 → <strong>42,800원</strong></li>
+              <li>주 40시간 → 주휴 8시간 → <strong>85,600원</strong></li>
+            </ul>
+            <p class="guide-small">주 15시간 미만은 주휴수당이 없어요. 주 40시간 넘게 일하면 연장근로 가산수당이 별도로 붙어요.</p>
+          </article>
+          <article class="guide-card card">
+            <h3>③ 2027 4대보험 요율 — 확정과 공포 전</h3>
+            <div class="table-wrap mini-table-wrap">
+              <table class="mini-table">
+                <thead><tr><th scope="col">보험</th><th scope="col" class="num">근로자</th><th scope="col">상태</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">국민연금</th><td class="num">5.0%</td><td>확정(총 10%)</td></tr>
+                  <tr><th scope="row">건강보험</th><td class="num">3.595%</td><td>확정(7.19% 동결)</td></tr>
+                  <tr><th scope="row">장기요양</th><td class="num">건보료×13.90%</td><td>의결·시행령 전</td></tr>
+                  <tr><th scope="row">고용보험</th><td class="num">0.9%</td><td>현행(1.0% 정부안)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="guide-small">산재보험은 사업주가 전액 부담해요. 국민연금 기준소득월액 상한은 2026.7~2027.6 기준 6,590,000원, 하한은 410,000원이에요.</p>
+          </article>
+          <article class="guide-card card">
+            <h3>④ 비과세 식대와 주 15시간 미만</h3>
+            <p>식사를 제공받지 않는 근로자의 <strong>월 20만원 이하 식대</strong>는 비과세라 소득세와 4대보험 계산 기준에서 모두 빠져요(소득세법 제12조 제3호). 월급에 포함된 비과세 식대를 입력하면 4대보험이 줄어드는 걸 볼 수 있어요.</p>
+            <p class="guide-small">주 15시간 미만 단시간 근로자는 주휴수당·고용보험이 원칙적으로 적용되지 않고, 국민연금·건강보험은 월 근로일수에 따라 달라질 수 있어요.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== FAQ ============================== -->
+    <section id="faq" class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow">자주 묻는 질문</p>
+          <h2 id="faq-title">최저시급·주휴수당·4대보험 FAQ</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>2027년 최저시급은 얼마인가요?</summary>
+            <p>2027년 1월 1일부터 12월 31일까지 적용되는 최저임금 시간급은 10,700원입니다(고용노동부 고시 제2026-60호, 2026.8.5.). 2026년 10,320원보다 380원(3.7%) 올랐고, 주 40시간·주휴 포함 월 209시간 기준 월 환산액은 2,236,300원, 일급(8시간)은 85,600원입니다.</p>
+          </details>
+          <details>
+            <summary>주휴수당은 언제 얼마나 받나요?</summary>
+            <p>1주 소정근로시간이 15시간 이상이고 소정근로일을 개근한 근로자가 다음 주 근무가 예정된 경우 받습니다. 주휴시간은 (주 소정근로시간 ÷ 40) × 8시간(최대 8시간)이고, 주휴수당은 주휴시간 × 시급입니다. 2027년 시급 10,700원 기준 주 15시간이면 3시간 32,100원, 주 20시간이면 4시간 42,800원, 주 40시간이면 8시간 85,600원입니다.</p>
+          </details>
+          <details>
+            <summary>2027년 4대보험 근로자 부담률은 얼마인가요?</summary>
+            <p>국민연금은 전체 10% 중 근로자 5.0%(확정), 건강보험은 7.19% 동결로 근로자 3.595%(확정), 장기요양은 건강보험료의 13.90%(소득 대비 0.9994%, 의결·시행령 공포 전), 고용보험(실업급여)은 현행 1.8% 중 근로자 0.9%입니다. 고용보험 1.0% 인상안은 정부안으로 아직 공포 전이라 이 계산기에서 선택할 수 있습니다. 산재보험은 사업주가 전액 부담합니다.</p>
+          </details>
+          <details>
+            <summary>2027 최저임금 월급 2,236,300원의 4대보험 공제 후 실수령액은 얼마인가요?</summary>
+            <p>국민연금 111,800원, 건강보험 80,390원, 장기요양 11,170원, 고용보험 20,120원으로 4대보험 합계 223,480원이 빠져 4대보험 공제 후 실수령액은 2,012,820원입니다. 여기에 소득세·지방소득세가 별도로 빠지며, 부양가족 본인 1명·비과세 식대 없음 기준으로 약 2만 9,600원이면 최종 실수령액은 약 198만원 수준입니다. 비과세 식대 20만원이 월급에 포함되면 4대보험이 줄어 실수령액이 조금 늘어납니다.</p>
+          </details>
+          <details>
+            <summary>주 15시간 미만이면 4대보험과 주휴수당은 어떻게 되나요?</summary>
+            <p>주 소정근로시간이 15시간 미만이면 주휴수당은 발생하지 않고 고용보험·산재보험은 원칙적으로 적용되지 않습니다. 국민연금과 건강보험은 월 근로일수·근로시간 등에 따라 가입 여부가 달라질 수 있습니다. 이 계산기에서는 '4대보험 공제 적용'을 직접 켜고 끌 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>비과세 식대는 얼마까지 되나요?</summary>
+            <p>식사를 제공받지 않는 근로자가 받는 월 20만원 이하의 식대는 비과세입니다(소득세법 제12조 제3호). 비과세 식대는 소득세와 4대보험료 계산 기준에서 모두 빠집니다. 이 계산기에서 월 급여에 포함된 비과세 식대를 입력하면 4대보험료가 줄어드는 효과를 확인할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>주 40시간 미만 근무자의 월급은 어떻게 계산하나요?</summary>
+            <p>월 유급시간 = (주 소정근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12로 계산합니다. 예를 들어 주 20시간 근무는 주휴 4시간을 합친 24시간 × 4.3452주 = 104.29시간 × 10,700원 = 약 1,115,857원입니다. 주 40시간은 법정 월 환산시간 209시간을 적용해 2,236,300원입니다.</p>
+          </details>
+          <details>
+            <summary>4대보험료는 어떻게 계산하나요?</summary>
+            <p>국민연금은 기준소득월액(2026.7~2027.6 하한 410,000원·상한 6,590,000원, 천원 미만 절사) × 5.0%, 건강보험은 과세 월급 × 3.595%, 장기요양은 건강보험료 × 13.90%, 고용보험은 과세 월급 × 0.9%로 계산하고 각 보험료는 10원 미만을 절사합니다.</p>
+          </details>
+          <details>
+            <summary>내가 최저임금을 받고 있는지 어떻게 확인하나요?</summary>
+            <p>2027년 시급이 10,700원보다 낮으면 최저임금 위반입니다. 월급제는 월 급여를 월 유급시간(주 40시간이면 209시간)으로 나눠 시급이 10,700원 이상인지 확인합니다. 이 페이지의 '월급 → 실질 시급 점검'에 월급과 주 근무시간을 넣어 바로 확인할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary>이 계산 결과만 믿어도 되나요?</summary>
+            <p>본 계산기는 2027년 최저임금 고시와 공개된 4대보험 요율을 바탕으로 한 참고용 모의계산입니다. 실제 급여·보험료는 사업장 신고 보수, 비과세 항목, 가입 여부, 부양가족 수, 회사가 적용하는 간이세액표에 따라 달라질 수 있습니다. 소득세·지방소득세는 이 계산에 포함되지 않았으니 급여명세서와 4대사회보험 정보연계센터에서 확인하세요.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 출처 ============================== -->
+    <section id="sources" class="sources-section" aria-labelledby="sources-title">
+      <div class="container">
+        <h2 id="sources-title">공식 기준 · 참고 자료</h2>
+        <div class="source-grid">
+          <a class="source-link card" href="https://www.minimumwage.go.kr" target="_blank" rel="noopener">
+            <span class="source-kicker">최저임금위원회</span>
+            <strong>2027년 적용 최저임금 고시</strong>
+            <span>시간급 10,700원 · 월 환산 2,236,300원</span>
+          </a>
+          <a class="source-link card" href="https://www.moel.go.kr" target="_blank" rel="noopener">
+            <span class="source-kicker">고용노동부</span>
+            <strong>최저임금·주휴수당 제도 안내</strong>
+            <span>고용노동부 고시 제2026-60호 (2026.8.5.)</span>
+          </a>
+          <a class="source-link card" href="https://www.mohw.go.kr" target="_blank" rel="noopener">
+            <span class="source-kicker">보건복지부</span>
+            <strong>2027년 건강보험료율·장기요양보험료율</strong>
+            <span>건강보험 7.19% 동결 · 장기요양 건보료의 13.90%</span>
+          </a>
+          <a class="source-link card" href="https://www.nps.or.kr" target="_blank" rel="noopener">
+            <span class="source-kicker">국민연금공단</span>
+            <strong>국민연금 보험료율·기준소득월액</strong>
+            <span>2027년 10%(근로자 5%) · 상한 659만·하한 41만</span>
+          </a>
+          <a class="source-link card" href="https://www.4insure.or.kr" target="_blank" rel="noopener">
+            <span class="source-kicker">4대사회보험 정보연계센터</span>
+            <strong>내 4대보험료 조회</strong>
+            <span>실제 보험료 고지·납부 확인</span>
+          </a>
+          <a class="source-link card" href="https://www.law.go.kr/법령/근로기준법" target="_blank" rel="noopener">
+            <span class="source-kicker">법령 원문</span>
+            <strong>근로기준법 제55조 · 시행령 제18조 (주휴)</strong>
+            <span>주휴일·주휴수당 · 소득세법 제12조 (비과세 식대)</span>
+          </a>
+        </div>
+
+        <div class="disclaimer card" id="disclaimer">
+          <h3>참고용 모의계산 안내</h3>
+          <p>본 계산 결과는 <strong>고용노동부 고시 제2026-60호(2027년 적용 최저임금 시간급 10,700원)</strong>와 공개된 2027년 4대보험 요율(국민연금 5.0%·건강보험 3.595% 확정, 장기요양 건보료의 13.90% 의결·시행령 전, 고용보험 0.9% 현행)을 바탕으로 한 <strong>참고용 모의계산</strong>입니다. 실제 급여·보험료는 사업장 신고 보수, 비과세 항목, 보험 가입 여부, 부양가족 수, 회사가 적용하는 근로소득 간이세액표에 따라 달라질 수 있으며 소득세·지방소득세는 이 계산에 포함되지 않았습니다.</p>
+          <p class="disclaimer-meta">기준 확인일 2026-12-21 · 최저임금 고시일 2026-08-05 · 국민연금 기준소득월액 상·하한 2026.7~2027.6 기준</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 연결 배너 · 쿠팡 파트너스 슬롯 (위아래 스택) -->
+  <div class="slot-stack">
+    <div id="paid-kit-slot" class="container slot" hidden></div>
+    <div id="coupang-banner-slot" class="container slot" hidden></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">시급계산소</p>
+        <p class="footer-desc">2027 최저시급·주휴수당·4대보험 실수령액 계산기 · 무료 웹툴 · 2026</p>
+      </div>
+      <div class="footer-meta">
+        <a href="#calc">급여 계산</a>
+        <a href="#table">주별 월급표</a>
+        <a href="#faq">FAQ</a>
+        <a href="#sources">기준·출처</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
