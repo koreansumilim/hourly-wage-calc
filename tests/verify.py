@@ -27,6 +27,9 @@ AI_FINDER_URL = "https://koreansumilim.github.io/ai-income-finder/"
 OFFICIAL_DISCLOSURE = "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 MOCK_MID_URL = "https://link.coupang.com/a/MOCKWAGE1"
 MOCK_BOTTOM_URL = "https://link.coupang.com/a/MOCKWAGE2"
+# 1팀 쿠팡 파트너스 라이브 단축 링크 (2026-12-21 반영)
+LIVE_MID_URL = "https://link.coupang.com/a/jD4fEjbPIy"
+LIVE_BOTTOM_URL = "https://link.coupang.com/a/jD4lTHXA5I"
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -403,9 +406,29 @@ def main():
             check("dom.query_restore", "공유 링크 복원(12,000·6h·4일·식대 10만) → 실수령 = 독립 모델", page.input_value("#hourly-wage") == "12000" and page.input_value("#day-hours") == "6" and page.input_value("#work-days") == "4" and page.input_value("#meal-allowance") == "100000" and page.get_attribute("#slip-total", "data-won") == str(e["netAfterInsurance"]), f"{page.get_attribute('#slip-total', 'data-won')} vs {e['netAfterInsurance']}")
             page.goto(base, wait_until="load"); page.wait_for_timeout(250)
 
-            # slots default
+            # slots default (paidKit on, coupang live on)
             check("slots.paidkit_default", "기본: AI 부수익 진단기 배너 활성 · CTA = ai-income-finder · rel noopener", page.locator("#paid-kit-card").is_visible() and page.get_attribute("#paid-kit-cta", "href") == AI_FINDER_URL and page.get_attribute("#paid-kit-cta", "rel") == "noopener")
-            check("slots.coupang_default_off", "기본: coupangMidBanner·coupangBanner 모두 off(숨김)", page.get_attribute("#coupang-mid-slot", "data-slot-state") == "off" and page.get_attribute("#coupang-banner-slot", "data-slot-state") == "off" and not page.locator("#coupang-mid-slot").is_visible() and not page.locator("#coupang-banner-slot").is_visible())
+            cfg_src = open(os.path.join(ROOT, "config.js"), encoding="utf-8").read()
+            cm_m = re.search(r"coupangMidBanner:\s*\{([\s\S]*?)\n  \}", cfg_src)
+            cp_m = re.search(r"coupangBanner:\s*\{([\s\S]*?)\n  \}", cfg_src)
+            cm_block = cm_m.group(1) if cm_m else ""
+            cp_block = cp_m.group(1) if cp_m else ""
+            check("config.coupang_mid_live", "config.js coupangMidBanner 라이브 활성(enabled:true) + 단축 링크(jD4fEjbPIy) + 공식 대가성 문구",
+                  bool(cm_block) and "enabled: true" in cm_block and ("url: '" + LIVE_MID_URL + "'") in cm_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cm_block,
+                  "coupangMidBanner → " + LIVE_MID_URL)
+            check("config.coupang_bottom_live", "config.js coupangBanner 라이브 활성(enabled:true) + 단축 링크(jD4lTHXA5I) + 공식 대가성 문구",
+                  bool(cp_block) and "enabled: true" in cp_block and ("url: '" + LIVE_BOTTOM_URL + "'") in cp_block and ("disclosure: '" + OFFICIAL_DISCLOSURE + "'") in cp_block,
+                  "coupangBanner → " + LIVE_BOTTOM_URL)
+            check("slots.coupang_live_mid", "기본(라이브): 중간 쿠팡 팁 카드 첫 로드부터 노출 · 단축 링크 · rel noopener sponsored · 공식 대가성 문구 · 11px 캡션",
+                  page.get_attribute("#coupang-mid-slot", "data-slot-state") == "active" and page.locator("#coupang-mid-card").is_visible()
+                  and page.get_attribute("#coupang-mid-card", "href") == LIVE_MID_URL and page.get_attribute("#coupang-mid-card", "target") == "_blank"
+                  and page.get_attribute("#coupang-mid-card", "rel") == "noopener sponsored"
+                  and page.inner_text("#coupang-mid-disclosure").strip() == OFFICIAL_DISCLOSURE
+                  and page.evaluate("() => getComputedStyle(document.querySelector('#coupang-mid-disclosure')).fontSize") == "11px")
+            check("slots.coupang_live_bottom", "기본(라이브): 하단 쿠팡 배너 노출 · 단축 링크 · rel noopener sponsored · 공식 대가성 문구",
+                  page.get_attribute("#coupang-banner-slot", "data-slot-state") == "active" and page.locator("#coupang-banner").is_visible()
+                  and page.get_attribute("#coupang-cta", "href") == LIVE_BOTTOM_URL and page.get_attribute("#coupang-cta", "rel") == "noopener sponsored"
+                  and page.inner_text("#coupang-disclosure").strip() == OFFICIAL_DISCLOSURE)
 
             # ---------------- layout desktop ----------------
             def layout_checks(pg, label, expected_w):
