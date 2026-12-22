@@ -30,6 +30,11 @@ MOCK_BOTTOM_URL = "https://link.coupang.com/a/MOCKWAGE2"
 # 1팀 쿠팡 파트너스 라이브 단축 링크 (2026-12-21 반영)
 LIVE_MID_URL = "https://link.coupang.com/a/jD4fEjbPIy"
 LIVE_BOTTOM_URL = "https://link.coupang.com/a/jD4lTHXA5I"
+# 함께 보면 좋은 실전 가이드 (2팀 임출판 크티 엑셀+PDF 세트 · 결과 영역 아래)
+EBOOK_GUIDE_URL = "https://ctee.kr/item/store/134218"
+EBOOK_GUIDE_TITLE = "2027 최저임금 10,700원 반영 | 알바 급여·주휴수당 계산 엑셀 + 가이드 PDF"
+EBOOK_GUIDE_PRICE = "4,900원"
+EBOOK_GUIDE_CTA = "세트 살펴보기"
 
 BUNDLED_LIBS = "/workspace/.local/chromium-deps/root/usr/lib/x86_64-linux-gnu"
 if os.path.isdir(BUNDLED_LIBS):
@@ -429,6 +434,42 @@ def main():
                   page.get_attribute("#coupang-banner-slot", "data-slot-state") == "active" and page.locator("#coupang-banner").is_visible()
                   and page.get_attribute("#coupang-cta", "href") == LIVE_BOTTOM_URL and page.get_attribute("#coupang-cta", "rel") == "noopener sponsored"
                   and page.inner_text("#coupang-disclosure").strip() == OFFICIAL_DISCLOSURE)
+            eg_m = re.search(r"ebookGuide:\s*\{([\s\S]*?)\n  \}", cfg_src)
+            eg_block = eg_m.group(1) if eg_m else ""
+            check("config.ebook_guide_live", "config.js ebookGuide 라이브 활성(enabled:true) + 2팀 전자책 제목·가격·링크·CTA·noopener(비스폰서)",
+                  bool(eg_block) and "enabled: true" in eg_block
+                  and ("title: '" + EBOOK_GUIDE_TITLE + "'") in eg_block
+                  and ("price: '" + EBOOK_GUIDE_PRICE + "'") in eg_block
+                  and ("url: '" + EBOOK_GUIDE_URL + "'") in eg_block
+                  and ("ctaLabel: '" + EBOOK_GUIDE_CTA + "'") in eg_block
+                  and "rel: 'noopener'" in eg_block and "sponsored" not in eg_block
+                  and "disclosure:" not in eg_block,
+                  "ebookGuide → " + EBOOK_GUIDE_URL)
+            check("slots.ebook_guide_live", "기본(라이브): 2팀 전자책 가이드 카드 활성 · 제목·가격·구성칩·CTA · _blank/noopener(비스폰서) · 쿠팡 파트너스 문구 없음",
+                  page.get_attribute("#ebook-guide-slot", "data-slot-state") == "active" and page.locator("#ebook-guide-card").is_visible()
+                  and page.inner_text("#ebook-guide-title").strip() == EBOOK_GUIDE_TITLE
+                  and page.inner_text("#ebook-guide-card .book-guide-price").strip() == EBOOK_GUIDE_PRICE
+                  and len(page.locator("#ebook-guide-card .book-guide-points li").all()) == 3
+                  and page.inner_text("#ebook-guide-cta").strip() == EBOOK_GUIDE_CTA
+                  and page.get_attribute("#ebook-guide-cta", "href") == EBOOK_GUIDE_URL
+                  and page.get_attribute("#ebook-guide-cta", "target") == "_blank"
+                  and page.get_attribute("#ebook-guide-cta", "rel") == "noopener"
+                  and "쿠팡 파트너스" not in page.inner_text("#ebook-guide-card"),
+                  f"{page.inner_text('#ebook-guide-title').strip()} · {page.get_attribute('#ebook-guide-cta', 'href')}")
+            eg_geo = page.evaluate("""() => {
+                const el = document.getElementById('ebook-guide-card');
+                const calc = document.getElementById('calc');
+                const tbl = document.getElementById('table');
+                if (!el || !calc || !tbl) return null;
+                const er = el.getBoundingClientRect(), cr = calc.getBoundingClientRect(), tr = tbl.getBoundingClientRect();
+                return {top: Math.round(er.top + window.scrollY), bottom: Math.round(er.bottom + window.scrollY), w: Math.round(er.width), h: Math.round(er.height),
+                        calcBottom: Math.round(cr.bottom + window.scrollY), tableTop: Math.round(tr.top + window.scrollY), overflow: document.documentElement.scrollWidth};
+            }""")
+            check("slots.ebook_guide_position", "전자책 가이드 카드는 계산기 섹션 아래·주별 월급표(#table) 위에 분리 배치 · 가로 스크롤 0",
+                  bool(eg_geo) and eg_geo["top"] >= eg_geo["calcBottom"] - 1 and eg_geo["bottom"] <= eg_geo["tableTop"]
+                  and eg_geo["w"] <= 1080 and eg_geo["h"] > 120 and eg_geo["overflow"] <= 1280,
+                  json.dumps(eg_geo, ensure_ascii=False))
+            page.locator("#ebook-guide-slot").screenshot(path=os.path.join(PREVIEWS, "ebook_guide_card.png"))
 
             # ---------------- layout desktop ----------------
             def layout_checks(pg, label, expected_w):
@@ -464,6 +505,16 @@ def main():
             check("layout.mobile.result_overflow", "모바일 명세서·요약 후 가로 스크롤 0", ov_after["docScrollWidth"] <= 390 and not ov_after["offenders"], f"scrollWidth={ov_after['docScrollWidth']} / 넘침={len(ov_after['offenders'])}")
             btn_h = mp.locator("#calc-submit").bounding_box()["height"]
             check("layout.mobile.tap_target", "모바일 계산 버튼 높이 44px 이상", btn_h >= 44, f"{btn_h:.0f}px")
+            mob_eg = mp.evaluate("""() => {
+                const el = document.getElementById('ebook-guide-card');
+                if (!el) return null;
+                const r = el.getBoundingClientRect();
+                return {w: Math.round(r.width), h: Math.round(r.height), href: document.getElementById('ebook-guide-cta').getAttribute('href'), overflow: document.documentElement.scrollWidth};
+            }""")
+            check("layout.mobile.ebook_guide", "모바일 390px: 전자책 가이드 카드 노출(폭 390px 이내 · 링크 유지 · 가로 스크롤 0)",
+                  bool(mob_eg) and mob_eg["w"] <= 390 and mob_eg["h"] > 200
+                  and mob_eg["href"] == EBOOK_GUIDE_URL and mob_eg["overflow"] <= 390,
+                  json.dumps(mob_eg, ensure_ascii=False))
 
             # ---------------- slots mock-enabled -----------------
             mock_cfg = """window.HOURLY_WAGE_CONFIG = {
@@ -496,6 +547,8 @@ def main():
             check("slots.mock_order", "순서: 중간 카드 → 결과·진단기 배너 → 하단 쿠팡 배너", mid_box["y"] < kit_box["y"] < bot_box["y"])
             ov_cp = overflow_info(cp)
             check("slots.mock_overflow", "배너 3종 활성 상태 데스크톱 가로 스크롤 0", ov_cp["docScrollWidth"] <= 1280 and not ov_cp["offenders"], f"scrollWidth={ov_cp['docScrollWidth']} / 넘침={len(ov_cp['offenders'])}")
+            check("slots.mock_ebook_off", "ebookGuide 미설정 시 전자책 가이드 슬롯은 숨겨짐(slot-state=off)",
+                  cp.locator("#ebook-guide-slot").is_hidden() and cp.get_attribute("#ebook-guide-slot", "data-slot-state") == "off")
             cp.locator("#coupang-mid-slot").screenshot(path=os.path.join(PREVIEWS, "coupang_mid_card.png"))
             cp.evaluate("() => window.scrollTo(0, document.body.scrollHeight)"); cp.wait_for_timeout(150)
             cp.locator(".slot-stack").screenshot(path=os.path.join(PREVIEWS, "slots_stacked.png"))

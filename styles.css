@@ -274,6 +274,28 @@ button, input, select { font: inherit; }
 .tip-pick-foot { display: block; margin-top: 10px; font-size: 11px; line-height: 1.5; color: #8AA39B; }
 .tip-pick-partner { margin-right: 5px; font-weight: 600; }
 
+/* ---------- 함께 보면 좋은 실전 가이드 — 2팀 전자책 카드 (결과 영역 아래 · 블러시 에디터 카드) ---------- */
+.ebook-guide-wrap { padding-bottom: 44px; }
+.ebook-guide-slot { min-width: 0; }
+.ebook-guide-slot[hidden] { display: none; }
+.book-guide { display: flex; align-items: center; gap: 24px; padding: 22px 24px; border-radius: 22px; border: 1.5px solid var(--blush-line); background: linear-gradient(125deg, #FFF8FA 0%, var(--blush-soft) 55%, var(--lemon-soft) 135%); box-shadow: var(--shadow-soft); }
+.book-guide-cover { position: relative; flex: 0 0 auto; width: 116px; height: 152px; display: flex; flex-direction: column; justify-content: space-between; padding: 13px 11px 11px 19px; border-radius: 5px 12px 12px 5px; border: 1px solid var(--blush-line); background: linear-gradient(155deg, #FFFFFF 0%, #FCE3EA 48%, #FDF4D8 100%); box-shadow: inset 7px 0 0 rgba(255, 255, 255, .72), 0 10px 20px -12px rgba(120, 50, 70, .35); }
+.book-guide-cover::before { content: ""; position: absolute; left: 8px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: rgba(120, 50, 70, .16); }
+.book-guide-cover-kicker { align-self: flex-start; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .85); border: 1px solid var(--blush-line); font-size: 10px; font-weight: 800; letter-spacing: .01em; color: #9E3F5C; white-space: nowrap; }
+.book-guide-cover-title { font-size: 14px; font-weight: 800; line-height: 1.38; letter-spacing: -.02em; color: var(--ink); word-break: keep-all; }
+.book-guide-cover-author { font-size: 10.5px; font-weight: 700; color: var(--ink-soft); opacity: .78; }
+.book-guide-body { flex: 1 1 auto; min-width: 0; }
+.book-guide-kicker { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255, 255, 255, .82); border: 1px solid var(--blush-line); font-size: 12px; font-weight: 800; color: #9E3F5C; }
+.book-guide-title { margin: 9px 0 0; font-size: 20px; font-weight: 800; line-height: 1.38; letter-spacing: -.025em; color: var(--ink); }
+.book-guide-desc { margin: 7px 0 0; font-size: 13.5px; line-height: 1.65; color: var(--ink-soft); }
+.book-guide-points { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+.book-guide-points li { padding: 4px 9px; border-radius: 8px; background: rgba(255, 255, 255, .84); border: 1px solid var(--blush-line); font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.book-guide-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 18px; margin-top: 14px; }
+.book-guide-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 9px; margin: 0; }
+.book-guide-price { font-size: 19px; font-weight: 800; letter-spacing: -.01em; color: var(--ink); }
+.book-guide-note { font-size: 12px; font-weight: 600; color: var(--muted); }
+.book-guide .btn { white-space: nowrap; }
+
 /* Footer / toast */
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); padding: 24px 0 30px; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -302,4 +324,12 @@ button, input, select { font: inherit; }
   .promo-card { flex-direction: column; align-items: stretch; }
   .promo-action { align-items: stretch; }
   .promo-action .btn { width: 100%; }
+  .ebook-guide-wrap { padding-bottom: 34px; }
+  .book-guide { flex-direction: column; align-items: stretch; gap: 16px; padding: 18px 16px; }
+  .book-guide-cover { width: 108px; height: 136px; padding: 11px 9px 10px 18px; }
+  .book-guide-cover-kicker { font-size: 9px; padding: 3px 6px; white-space: nowrap; }
+  .book-guide-cover-title { font-size: 12px; }
+  .book-guide-cover-author { font-size: 9.5px; white-space: nowrap; }
+  .book-guide-title { font-size: 18px; }
+  .book-guide .btn { width: 100%; }
 }
